@@ -1,0 +1,254 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+:root {
+  --color-white: #ffffff;
+  --color-grey-900: #48556a;
+  --color-grey-500: #6e8098;
+  --color-grey-400: #9daec2;
+  --color-grey-200: #ecf2f8;
+
+  --spacing-0: 0px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+  --spacing-600: 48px;
+  --spacing-700: 56px;
+  --spacing-800: 64px;
+  --spacing-1300: 104px;
+  --spacing-2000: 160px;
+}
+
+body {
+  font-size: 13px;
+  font-family: "Manrope", sans-serif;
+  background-color: var(--color-grey-200);
+}
+
+.text-preset-1 {
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 130%;
+  letter-spacing: 0.25px;
+}
+
+.text-preset-2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: 0.12%;
+}
+
+.text-preset-2-bold {
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 140%;
+  letter-spacing: 0.12%;
+}
+
+.text-preset-3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: 25%;
+}
+
+img {
+  max-width: 100%;
+}
+
+main {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  max-width: 327px;
+}
+
+.card {
+  background-color: var(--color-white);
+  border-radius: 10px;
+  position: relative;
+}
+
+.card__img {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  overflow: hidden;
+}
+
+.card__content {
+  padding: var(--spacing-400) 30px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+}
+
+.card__title {
+  color: var(--color-grey-900);
+}
+
+.card__text {
+  color: var(--color-grey-500);
+  margin-bottom: 30px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-200);
+}
+
+.author__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.author__name {
+  color: var(--color-grey-900);
+}
+
+.author__date {
+  color: var(--color-grey-400);
+}
+
+.btn {
+  border: none;
+  cursor: pointer;
+  background: none;
+}
+
+.author__share {
+  margin-left: auto;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-grey-200);
+  z-index: 1;
+}
+
+.author__share--active {
+  background-color: var(--color-grey-500);
+}
+
+.author__share--active svg path {
+  fill: white;
+}
+
+.author__share img {
+  width: 15px;
+  height: 13px;
+  object-fit: contain;
+}
+
+.share__block {
+  position: absolute;
+  background-color: var(--color-grey-900);
+  bottom: 0;
+  width: 100%;
+  padding: 28px 30px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  color: var(--color-white);
+  display: none;
+  align-items: center;
+}
+
+.open {
+  display: flex;
+}
+
+.share_btns {
+  margin-left: var(--spacing-300);
+  display: flex;
+  gap: var(--spacing-200);
+}
+
+.share__link {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.share__title {
+  text-transform: uppercase;
+  color: var(--color-grey-400);
+  letter-spacing: 3px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 608px;
+  }
+
+  .card {
+    display: flex;
+  }
+
+  .card__img {
+    width: 38%;
+    border-top-right-radius: 0px;
+    border-bottom-left-radius: 10px;
+  }
+
+  .card__content {
+    width: 62%;
+  }
+
+  .card__img img {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card__text {
+    margin-bottom: 0;
+  }
+
+  .share__block {
+    position: absolute;
+    background-color: var(--color-grey-900);
+    bottom: 80px;
+    right: -78px;
+    width: auto;
+    padding: 18px 38px;
+    border-radius: 10px;
+    color: var(--color-white);
+    align-items: center;
+  }
+
+  .share__block::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -20px;
+    transform: translateX(-50%);
+    border-width: 10px;
+    border-style: solid;
+    border-color: var(--color-grey-900) transparent transparent transparent;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    max-width: 730px;
+  }
+}
